@@ -301,3 +301,43 @@ footer {
     color:#806aa0;
 
 }
+
+.sparkle {
+
+    position:absolute;
+
+    width:8px;
+
+    height:8px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 10px #ffffff,
+    0 0 20px #bda2ff;
+
+    animation:
+    sparkle 2s infinite;
+
+}
+
+
+@keyframes sparkle {
+
+    0%,100% {
+
+        opacity:0;
+        transform:scale(0);
+
+    }
+
+    50% {
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
