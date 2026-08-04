@@ -155,49 +155,73 @@ button:hover {
 
 .flower {
 
-    position: absolute;
+    position:absolute;
 
-    font-size: 55px;
+    height:auto;
+
+    opacity:0;
+
+    filter:
+    drop-shadow(0 8px 10px rgba(80,50,130,.25));
+
+    transform-origin:center bottom;
 
     animation:
-    bloom .8s ease forwards,
-    sway 4s ease-in-out infinite;
-
-    opacity: 0;
+    bloom .9s ease forwards,
+    floatFlower 5s ease-in-out infinite;
 
 }
 
 
+
 @keyframes bloom {
 
-    from {
-
-        transform:
-        scale(0)
-        rotate(-30deg);
+    0% {
 
         opacity:0;
 
+        transform:
+        scale(0)
+        rotate(-25deg);
+
     }
 
-    to {
+
+    70% {
+
+        transform:
+        scale(1.15)
+        rotate(8deg);
+
+    }
+
+
+    100% {
+
+        opacity:1;
 
         transform:
         scale(1)
         rotate(0);
 
-        opacity:1;
-
     }
 
 }
 
 
-@keyframes sway {
+
+@keyframes floatFlower {
+
+    0%,100% {
+
+        margin-top:0;
+
+    }
+
 
     50% {
 
-        margin-top: -8px;
+        margin-top:-12px;
 
     }
 
