@@ -1,0 +1,279 @@
+/* Main page */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Poppins", sans-serif;
+    color: #4b356d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Soft floral background */
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at top left, #dcecff, transparent 40%),
+        radial-gradient(circle at bottom right, #ead7ff, transparent 45%),
+        linear-gradient(135deg, #f7fbff, #fff7ff);
+    z-index: -1;
+}
+
+
+/* App container */
+
+.app {
+    width: min(95%, 700px);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+
+h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    margin-bottom: 10px;
+    color: #5b3b88;
+}
+
+
+.subtitle {
+    color: #70548f;
+    max-width: 500px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+
+/* Input section */
+
+.input-area {
+    margin: 35px auto;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+
+input {
+
+    width: 260px;
+    padding: 15px 20px;
+
+    border-radius: 30px;
+    border: 2px solid #cbb4ee;
+
+    font-size: 1rem;
+
+    outline: none;
+
+    background: rgba(255,255,255,.8);
+
+}
+
+
+input:focus {
+    border-color: #8260bd;
+}
+
+
+button {
+
+    border: none;
+
+    padding: 14px 24px;
+
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #6b7cff,
+        #9b72d8
+    );
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+
+    transition: .3s;
+
+}
+
+
+button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+    0 8px 20px rgba(100,80,180,.25);
+
+}
+
+
+
+/* Bouquet area */
+
+#bouquet {
+
+    position: relative;
+
+    height: 430px;
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    overflow: hidden;
+
+}
+
+
+/* Flower container */
+
+#flowers {
+
+    position: absolute;
+
+    inset: 0;
+
+}
+
+
+/* Individual flowers */
+
+.flower {
+
+    position: absolute;
+
+    font-size: 55px;
+
+    animation:
+    bloom .8s ease forwards,
+    sway 4s ease-in-out infinite;
+
+    opacity: 0;
+
+}
+
+
+@keyframes bloom {
+
+    from {
+
+        transform:
+        scale(0)
+        rotate(-30deg);
+
+        opacity:0;
+
+    }
+
+    to {
+
+        transform:
+        scale(1)
+        rotate(0);
+
+        opacity:1;
+
+    }
+
+}
+
+
+@keyframes sway {
+
+    50% {
+
+        margin-top: -8px;
+
+    }
+
+}
+
+
+
+/* Stems */
+
+.stems {
+
+    position:absolute;
+
+    bottom:35px;
+
+    left:50%;
+
+    width:10px;
+
+    height:180px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #477b4a,
+        #75a85c
+    );
+
+    transform:translateX(-50%);
+
+    border-radius:20px;
+
+}
+
+
+
+/* Ribbon */
+
+.ribbon {
+
+    position:absolute;
+
+    bottom:15px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:60px;
+
+}
+
+
+
+/* Bottom buttons */
+
+.buttons {
+
+    margin-top:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+
+
+footer {
+
+    margin-top:30px;
+
+    font-size:.8rem;
+
+    color:#806aa0;
+
+}
