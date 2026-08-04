@@ -5,11 +5,10 @@ const clearBtn = document.getElementById("clearBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 
 
-// Flower choices
-// Alternates between blue lilies and lavender lilacs
+// Your custom flowers
 const flowerTypes = [
-    "🌸", // lily placeholder
-    "🪻"  // lilac placeholder
+    "assets/blue-lily.svg",
+    "assets/lavender-lilac.svg"
 ];
 
 
@@ -29,47 +28,47 @@ function createBouquet() {
 
     letters.forEach((letter, index) => {
 
-        const flower = document.createElement("div");
+        const flower = document.createElement("img");
 
         flower.className = "flower";
 
-
-        // Alternate flowers based on letters
-        let type =
+        // Pick flower based on letter
+        let flowerImage =
             flowerTypes[
                 (letter.charCodeAt(0) + index) %
                 flowerTypes.length
             ];
 
 
-        flower.textContent = type;
+        flower.src = flowerImage;
 
 
-        // Bouquet arrangement
-        let angle =
-            (index - letters.length / 2) * 12;
+        // Arrange bouquet shape
+
+        let center =
+            letters.length / 2;
 
 
         let x =
             50 +
-            (index - letters.length / 2) * 8;
+            (index - center) * 10;
 
 
         let y =
-            30 +
-            Math.abs(index - letters.length / 2) * 3;
+            25 +
+            Math.abs(index - center) * 6;
 
 
         flower.style.left = x + "%";
         flower.style.top = y + "%";
 
 
-        flower.style.transform =
-            `rotate(${angle}deg)`;
+        flower.style.width =
+            "90px";
 
 
         flower.style.animationDelay =
-            `${index * .12}s`;
+            `${index * .15}s`;
 
 
         flowers.appendChild(flower);
@@ -104,21 +103,20 @@ clearBtn.addEventListener(
     "click",
     function(){
 
-        flowers.innerHTML="";
-        input.value="";
+        flowers.innerHTML = "";
+        input.value = "";
 
     }
 );
 
 
 
-// Download feature
 downloadBtn.addEventListener(
     "click",
     function(){
 
         alert(
-        "Download feature will be added after the flower artwork file is added!"
+        "PNG download will be added in the next update!"
         );
 
     }
